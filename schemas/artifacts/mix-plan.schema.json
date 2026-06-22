@@ -1,0 +1,52 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Mix Plan",
+  "description": "Mix plan artifact",
+  "type": "object",
+  "required": ["tracks", "target_lufs"],
+  "properties": {
+    "tracks": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["name", "path"],
+        "properties": {
+          "name": { "type": "string" },
+          "path": { "type": "string" },
+          "level_db": { "type": "number" },
+          "pan": { "type": "number", "minimum": -1, "maximum": 1 },
+          "eq": {
+            "type": "object",
+            "properties": {
+              "high_pass": { "type": "number" },
+              "low_pass": { "type": "number" },
+              "boosts": { "type": "array" },
+              "cuts": { "type": "array" }
+            }
+          },
+          "effects": {
+            "type": "array",
+            "items": { "type": "string" }
+          }
+        }
+      }
+    },
+    "target_lufs": {
+      "type": "number",
+      "description": "Target loudness"
+    },
+    "master_bus": {
+      "type": "object",
+      "properties": {
+        "eq": { "type": "object" },
+        "compression": { "type": "object" },
+        "limiting": { "type": "object" }
+      }
+    },
+    "stereo_width": {
+      "type": "string",
+      "enum": ["narrow", "moderate", "wide"],
+      "description": "Stereo image target"
+    }
+  }
+}

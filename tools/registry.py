@@ -163,6 +163,61 @@ class ToolRegistry:
             "capabilities": self.list_capabilities(),
             "total_tools": len(self.tools),
         }
+    
+    def capability_catalog(self) -> Dict[str, Any]:
+        """Get capabilities grouped by type (OpenMontage-style)"""
+        catalog = {}
+        for cap, tool_keys in self.tools_by_capability.items():
+            tools = [self.tools[k] for k in tool_keys if k in self.tools]
+            configured = sum(1 for t in tools if t.status == "available")
+            catalog[cap] = {
+                "configured": configured,
+                "total": len(tools),
+                "tools": [t.get_info() for t in tools]
+            }
+        return catalog
+    
+    def provider_catalog(self) -> Dict[str, Any]:
+        """Get tools grouped by provider"""
+        catalog = {}
+        for tool in self.tools.values():
+            provider = tool.provider
+            if provider not in catalog:
+                catalog[provider] = []
+            catalog[provider].append(tool.get_info())
+        return catalog
+    
+    def provider_menu_summary(self) -> Dict[str, Any]:
+        """Human-readable capability summary (OpenMontage-style)"""
+        summary = {
+            "capabilities": [],
+            "setup_offers": [],
+            "runtime_warnings": []
+        }
+        
+        for cap, tool_keys in self.tools_by_capability.items():
+            tools = [self.tools[k] for k in tool_keys if k in self.tools]
+            configured = sum(1 for t in tools if t.status == "available")
+            total = len(tools)
+            
+            summary["capabilities"].append({
+                "name": cap,
+                "configured": configured,
+                "total": total,
+                "providers": [t.provider for t in tools]
+            })
+            
+            # Find tools that could be enabled
+            for tool in tools:
+                if tool.status != "available" and tool.install_instructions:
+                    summary["setup_offers"].append({
+                        "tool": tool.name,
+                        "provider": tool.provider,
+                        "capability": cap,
+                        "instructions": tool.install_instructions
+                    })
+        
+        return summary
 
 
 # Global registry instance

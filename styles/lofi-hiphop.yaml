@@ -1,0 +1,95 @@
+# Lo-Fi Hip Hop Style Playbook
+name: lofi-hiphop
+description: Lo-fi hip hop production guide
+
+# Tempo
+tempo:
+  range: [70, 90]
+  target: 82
+  feel: "slightly behind beat"
+
+# Key
+key:
+  preferred: [Am, Cm, Dm, Em, Fm]
+  avoid: [B, F#, C#]
+  mood: "melancholic, nostalgic, warm"
+
+# Chord Vocabulary
+chords:
+  types: [minor7, major7, dom7, sus2, sus4]
+  progressions:
+    - [Am7, Fmaj7, Cmaj7, G7]
+    - [Dm7, G7, Cmaj7, Am7]
+    - [Em7, Am7, Dm7, G7]
+  extensions: [9th, 11th, 13th]
+  voicings: "open, spread"
+
+# Instrumentation
+instruments:
+  drums:
+    - vinyl_crackle
+    - dusty_kick
+    - soft_snare
+    - hats_off_grid
+    - rim_shots
+  bass:
+    - sub_bass
+    - warm_sine
+    - filtered_square
+  keys:
+    - rhodes_piano
+    - lofi_piano
+    - wurlitzer
+    - electric_piano
+  textures:
+    - vinyl_noise
+    - tape_hiss
+    - room_ambience
+    - rain_sounds
+    - cafe_background
+
+# Melody
+melody:
+  style: "simple, repetitive, catchy"
+  range: "mid-range"
+  notes: "pentatonic, blues scale"
+  articulation: "legato, slightly swung"
+
+# Rhythm
+rhythm:
+  swing: 0.65
+  groove: "slightly behind beat"
+  quantize: 80
+  hi_hats: "varied velocity, some open"
+
+# Mix
+mix:
+  low_end: "warm, not boomy"
+  mid_range: "presence, clarity"
+  high_end: "rolled off, not harsh"
+  stereo_width: "moderate"
+  reverb: "room, short decay"
+  compression: "light, transparent"
+
+# Mastering
+mastering:
+  target_lufs: -14.0
+  dynamic_range: "moderate"
+  eq_curve: "slight bass boost, high shelf cut"
+  limiter: "gentle"
+
+# Mood Keywords
+mood:
+  - chill
+  - relaxing
+  - nostalgic
+  - warm
+  - cozy
+  - dreamy
+
+# Quality Rules
+quality_rules:
+  - "No harsh high frequencies"
+  - "Drums must be slightly off-grid"
+  - "Vinyl texture required"
+  - "Vocals (if any) must be filtered"

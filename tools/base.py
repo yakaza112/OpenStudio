@@ -24,6 +24,15 @@ class BaseTool(ABC):
         self.cost_per_call = 0.0
         self.requires_api_key = False
         self.capabilities = []
+        # Rich metadata (OpenMontage-style)
+        self.best_for = []  # What this tool is best for
+        self.install_instructions = ""  # How to install/configure
+        self.runtime = "LOCAL"  # LOCAL, API, LOCAL_GPU, HYBRID
+        self.status = "available"  # available, unavailable, degraded
+        self.agent_skills = []  # Layer 3 skills for this tool
+        self.fallback_tools = []  # Alternative tools
+        self.version = "1.0.0"
+        self.tier = "free"  # free, basic, premium
     
     @abstractmethod
     def execute(self, **kwargs) -> ToolResult:
@@ -35,13 +44,21 @@ class BaseTool(ABC):
         return True
     
     def get_info(self) -> Dict[str, Any]:
-        """Get tool information"""
+        """Get tool information (OpenMontage-style)"""
         return {
             "name": self.name,
             "provider": self.provider,
             "cost_per_call": self.cost_per_call,
             "requires_api_key": self.requires_api_key,
             "capabilities": self.capabilities,
+            "best_for": self.best_for,
+            "install_instructions": self.install_instructions,
+            "runtime": self.runtime,
+            "status": self.status,
+            "agent_skills": self.agent_skills,
+            "fallback_tools": self.fallback_tools,
+            "version": self.version,
+            "tier": self.tier,
         }
     
     def _check_api_key(self) -> bool:

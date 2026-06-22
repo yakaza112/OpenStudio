@@ -1,0 +1,77 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Composition Plan",
+  "description": "Composition output artifact",
+  "type": "object",
+  "required": ["key", "tempo", "chords", "structure"],
+  "properties": {
+    "key": {
+      "type": "string",
+      "description": "Musical key (e.g., Am, C, G)"
+    },
+    "scale": {
+      "type": "string",
+      "enum": ["major", "minor", "dorian", "phrygian", "lydian", "mixolydian"],
+      "description": "Scale type"
+    },
+    "tempo": {
+      "type": "number",
+      "description": "BPM"
+    },
+    "time_signature": {
+      "type": "string",
+      "default": "4/4",
+      "description": "Time signature"
+    },
+    "chords": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["name", "notes"],
+        "properties": {
+          "name": { "type": "string" },
+          "notes": {
+            "type": "array",
+            "items": { "type": "string" }
+          },
+          "midi_notes": {
+            "type": "array",
+            "items": { "type": "integer" }
+          }
+        }
+      }
+    },
+    "melody": {
+      "type": "object",
+      "properties": {
+        "notes": {
+          "type": "array",
+          "items": { "type": "integer" }
+        },
+        "range": {
+          "type": "string",
+          "description": "e.g., C4-E5"
+        }
+      }
+    },
+    "structure": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["section", "bars"],
+        "properties": {
+          "section": { "type": "string" },
+          "bars": { "type": "integer" },
+          "chords": {
+            "type": "array",
+            "items": { "type": "string" }
+          }
+        }
+      }
+    },
+    "duration_seconds": {
+      "type": "number",
+      "description": "Total duration"
+    }
+  }
+}

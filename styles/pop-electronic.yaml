@@ -1,0 +1,84 @@
+# Pop Electronic Style Playbook
+name: pop-electronic
+description: Pop and electronic production guide
+
+# Tempo
+tempo:
+  range: [100, 130]
+  target: 120
+  feel: "on the beat, tight"
+
+# Key
+key:
+  preferred: [C, G, D, A, E, F]
+  avoid: []
+  mood: "uplifting, catchy, energetic"
+
+# Chord Vocabulary
+chords:
+  types: [major, minor, sus2, sus4, add9]
+  progressions:
+    - [I, V, vi, IV]
+    - [I, vi, IV, V]
+    - [vi, IV, I, V]
+  voicings: "close, punchy"
+
+# Instrumentation
+instruments:
+  drums:
+    - punchy_kick
+    - tight_snare
+    - crisp_hats
+    - claps
+    - percussion_loops
+  bass:
+    - synth_bass
+    - sub_bass
+    - pluck_bass
+  synths:
+    - lead_synth
+    - pad_synth
+    - pluck_synth
+    - arp_synth
+  effects:
+    - risers
+    - downlifters
+    - impacts
+    - white_noise
+
+# Rhythm
+rhythm:
+  swing: 0.0
+  groove: "on the beat, tight"
+  quantize: 100
+  hi_hats: "crisp, steady"
+
+# Mix
+mix:
+  low_end: "punchy, controlled"
+  mid_range: "presence, clarity"
+  high_end: "bright, airy"
+  stereo_width: "wide"
+  compression: "heavy, modern"
+
+# Mastering
+mastering:
+  target_lufs: -14.0
+  dynamic_range: "moderate (6-8 dB)"
+  eq_curve: "smile curve"
+  limiter: "aggressive"
+
+# Mood Keywords
+mood:
+  - energetic
+  - uplifting
+  - catchy
+  - modern
+  - danceable
+
+# Quality Rules
+quality_rules:
+  - "Kick must punch through"
+  - "Bass must be tight"
+  - "Synths must be bright"
+  - "Master must be loud"

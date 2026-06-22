@@ -1,0 +1,82 @@
+# Hip Hop Style Playbook
+name: hip-hop
+description: Hip hop production guide
+
+# Tempo
+tempo:
+  range: [70, 100]
+  target: 85
+  feel: "groove, behind beat"
+
+# Key
+key:
+  preferred: [Am, Cm, Dm, Em, Gm]
+  avoid: []
+  mood: "confident, soulful, hard"
+
+# Chord Vocabulary
+chords:
+  types: [minor7, major7, dom7, sus4]
+  progressions:
+    - [Am7, Dm7, G7, Cmaj7]
+    - [Cm7, Fm7, Bb7, Ebmaj7]
+  voicings: "sparse, minimal"
+
+# Instrumentation
+instruments:
+  drums:
+    - trap_snare
+    - hi_hat_rolls
+    - open_hats
+    - percs
+    - claps
+  bass:
+    - sub_bass
+    - reese_bass
+    - synth_bass
+  melodic:
+    - piano_loops
+    - guitar_loops
+    - synth_leads
+    - vocal_chops
+  fx:
+    - risers
+    - impacts
+    - tags
+
+# Rhythm
+rhythm:
+  swing: 0.55
+  groove: "in the pocket"
+  quantize: 85
+  emphasis: "offbeat skank"
+
+# Mix
+mix:
+  low_end: "heavy, 808-driven"
+  mid_range: "vocal space"
+  high_end: "crisp hats"
+  stereo_width: "moderate"
+  compression: "heavy on drums"
+
+# Mastering
+mastering:
+  target_lufs: -14.0
+  dynamic_range: "moderate"
+  eq_curve: "bass boost, presence"
+  limiter: "aggressive"
+
+# Mood Keywords
+mood:
+  - confident
+  - hard
+  - soulful
+  - street
+  - vibey
+
+# Quality Rules
+quality_rules:
+  - "808 must be tuned"
+  - "Hats must have variation"
+  - "Snare must cut through"
+  - "Vocal space must be clear"
