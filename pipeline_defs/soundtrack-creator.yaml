@@ -1,0 +1,129 @@
+# Soundtrack Creator Pipeline
+# Produces: Film/game soundtracks
+# Best for: Filmmakers, game devs
+
+name: soundtrack-creator
+description: Create cinematic soundtracks for film, games, and video
+version: "1.0"
+
+stages:
+  - id: research
+    name: Research
+    description: Research scoring techniques, mood references, instrumentation
+    director_skill: skills/pipelines/soundtrack-creator/research.md
+    tools:
+      - audio_analyzer
+    review_criteria:
+      - mood_analysis
+      - reference_tracks
+    success_gates:
+      - has_mood_board
+      - has_instrumentation_plan
+
+  - id: compose
+    name: Compose
+    description: Create main themes and motifs
+    director_skill: skills/pipelines/soundtrack-creator/compose.md
+    tools:
+      - chord_generator
+      - melody_generator
+    review_criteria:
+      - thematic_coherence
+      - emotional_impact
+    success_gates:
+      - has_main_theme
+      - has_motifs
+
+  - id: arrange
+    name: Arrange
+    description: Full orchestration and arrangement
+    director_skill: skills/pipelines/soundtrack-creator/arrange.md
+    tools:
+      - musicgen
+      - midi_writer
+    review_criteria:
+      - orchestration_quality
+      - dynamics
+    success_gates:
+      - has_full_arrangement
+      - dynamics_defined
+
+  - id: produce
+    name: Produce
+    description: Generate high-quality audio
+    director_skill: skills/pipelines/soundtrack-creator/produce.md
+    tools:
+      - musicgen
+      - suno
+    review_criteria:
+      - audio_quality
+      - realism
+    success_gates:
+      - audio_generated
+      - quality_acceptable
+
+  - id: mix
+    name: Mix
+    description: Mix for cinematic standards
+    director_skill: skills/pipelines/soundtrack-creator/mix.md
+    tools:
+      - mixer
+      - audio_analyzer
+    review_criteria:
+      - cinematic_mix
+      - dynamic_range
+    success_gates:
+      - broadcast_loudness
+      - dynamic_range_adequate
+
+  - id: master
+    name: Master
+    description: Master for film/game delivery
+    director_skill: skills/pipelines/soundtrack-creator/master.md
+    tools:
+      - mastering
+    review_criteria:
+      - format_compliance
+      - loudness_standard
+    success_gates:
+      - lufs_24
+      - format_correct
+
+  - id: deliver
+    name: Deliver
+    description: Package stems and final mix
+    director_skill: skills/pipelines/soundtrack-creator/deliver.md
+    tools:
+      - format_converter
+      - metadata_writer
+    review_criteria:
+      - stems_available
+      - metadata_complete
+    success_gates:
+      - delivery_complete
+
+budget:
+  default: 3.00
+  per_stage:
+    research: 0.00
+    compose: 0.30
+    arrange: 0.30
+    produce: 0.50
+    mix: 0.00
+    master: 0.00
+    deliver: 0.00
+
+playbooks:
+  - cinematic-orchestral
+  - ambient
+  - electronic
+  - horror
+  - epic
+  - minimalist
+
+outputs:
+  - format: wav
+    sample_rate: 48000
+    bit_depth: 24
+  - format: stems
+  - format: midi

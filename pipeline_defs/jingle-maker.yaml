@@ -1,0 +1,96 @@
+# Jingle Maker Pipeline
+# Produces: Short catchy brand music
+# Best for: Marketing, podcasts, video intros
+
+name: jingle-maker
+description: Create short, memorable jingles for branding
+version: "1.0"
+
+stages:
+  - id: research
+    name: Research
+    description: Research brand characteristics, successful jingles
+    director_skill: skills/pipelines/jingle-maker/research.md
+    tools: []
+    review_criteria:
+      - brand_analysis
+      - reference_jingles
+    success_gates:
+      - has_brand_profile
+      - has_target_emotion
+
+  - id: compose
+    name: Compose
+    description: Create catchy melody and hook
+    director_skill: skills/pipelines/jingle-maker/compose.md
+    tools:
+      - chord_generator
+      - melody_generator
+    review_criteria:
+      - memorability
+      - catchiness
+    success_gates:
+      - has_hook
+      - memorable_melody
+
+  - id: produce
+    name: Produce
+    description: Generate full jingle
+    director_skill: skills/pipelines/jingle-maker/produce.md
+    tools:
+      - musicgen
+    review_criteria:
+      - audio_quality
+      - brand_fit
+    success_gates:
+      - audio_generated
+      - duration_appropriate
+
+  - id: master
+    name: Master
+    description: Master for multiple platforms
+    director_skill: skills/pipelines/jingle-maker/master.md
+    tools:
+      - mastering
+    review_criteria:
+      - loudness_compliance
+      - format_variety
+    success_gates:
+      - multiple_versions_ready
+
+  - id: deliver
+    name: Deliver
+    description: Deliver jingle package
+    director_skill: skills/pipelines/jingle-maker/deliver.md
+    tools:
+      - format_converter
+      - metadata_writer
+    review_criteria:
+      - all_durations
+      - all_formats
+    success_gates:
+      - delivery_complete
+
+budget:
+  default: 0.50
+  per_stage:
+    research: 0.00
+    compose: 0.10
+    produce: 0.10
+    master: 0.00
+    deliver: 0.00
+
+playbooks:
+  - pop
+  - electronic
+  - acoustic
+  - corporate
+  - fun
+
+outputs:
+  - format: wav
+    sample_rate: 44100
+    bit_depth: 16
+  - format: mp3
+    bitrate: 320k
+  - durations: [5, 10, 15, 30]

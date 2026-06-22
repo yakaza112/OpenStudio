@@ -1,0 +1,123 @@
+# OpenStudio Global Configuration
+
+# Project settings
+project:
+  name: "OpenStudio"
+  version: "0.1.0"
+  default_sample_rate: 44100
+  default_bit_depth: 16
+
+# Budget defaults
+budget:
+  default_total: 10.00
+  mode: "warn"  # observe, warn, cap
+  per_action_threshold: 0.50
+
+# Provider priorities (lower = preferred)
+providers:
+  music_generation:
+    - name: musicgen
+      priority: 1
+      cost: 0.00
+      requires_key: false
+    - name: suno
+      priority: 2
+      cost: 0.10
+      requires_key: true
+    - name: udio
+      priority: 3
+      cost: 0.10
+      requires_key: true
+  
+  stem_separation:
+    - name: demucs
+      priority: 1
+      cost: 0.00
+      requires_key: false
+  
+  audio_analysis:
+    - name: librosa
+      priority: 1
+      cost: 0.00
+      requires_key: false
+  
+  mixing:
+    - name: ffmpeg
+      priority: 1
+      cost: 0.00
+      requires_key: false
+  
+  mastering:
+    - name: ffmpeg
+      priority: 1
+      cost: 0.00
+      requires_key: false
+  
+  tts:
+    - name: piper
+      priority: 1
+      cost: 0.00
+      requires_key: false
+    - name: elevenlabs
+      priority: 2
+      cost: 0.01
+      requires_key: true
+    - name: google
+      priority: 3
+      cost: 0.005
+      requires_key: true
+
+# Quality thresholds
+quality:
+  loudness:
+    streaming: -14.0
+    broadcast: -24.0
+    podcast: -16.0
+    social: -14.0
+  
+  dynamic_range:
+    min: 6.0
+    max: 20.0
+  
+  frequency_balance:
+    low_cutoff: 80
+    high_cutoff: 16000
+
+# Platform output profiles
+platforms:
+  streaming:
+    format: wav
+    sample_rate: 44100
+    bit_depth: 16
+    loudness: -14.0
+  
+  broadcast:
+    format: wav
+    sample_rate: 48000
+    bit_depth: 24
+    loudness: -24.0
+  
+  podcast:
+    format: mp3
+    bitrate: 320k
+    loudness: -16.0
+  
+  social:
+    format: mp3
+    bitrate: 192k
+    loudness: -14.0
+
+# Style playbooks directory
+playbooks_dir: "skills/playbooks"
+
+# Pipeline definitions directory
+pipelines_dir: "pipeline_defs"
+
+# Tools directory
+tools_dir: "tools"
+
+# Output directory
+output_dir: "output"
+
+# Checkpoint directory
+checkpoint_dir: "checkpoints"

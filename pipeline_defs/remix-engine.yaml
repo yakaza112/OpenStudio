@@ -1,0 +1,123 @@
+# Remix Engine Pipeline
+# Produces: Reimagined versions of existing tracks
+# Best for: DJs, producers
+
+name: remix-engine
+description: Remix and reimagine existing audio tracks
+version: "1.0"
+
+stages:
+  - id: analyze
+    name: Analyze
+    description: Analyze source track structure, key, tempo
+    director_skill: skills/pipelines/remix-engine/analyze.md
+    tools:
+      - audio_analyzer
+      - key_detector
+      - tempo_detector
+    review_criteria:
+      - accurate_analysis
+      - structure_mapped
+    success_gates:
+      - key_detected
+      - tempo_detected
+      - structure_mapped
+
+  - id: separate
+    name: Separate
+    description: Isolate stems from source
+    director_skill: skills/pipelines/remix-engine/separate.md
+    tools:
+      - demucs
+    review_criteria:
+      - stem_quality
+      - separation_clean
+    success_gates:
+      - stems_extracted
+      - quality_acceptable
+
+  - id: reimagine
+    name: Reimagine
+    description: Create new arrangement from stems
+    director_skill: skills/pipelines/remix-engine/reimagine.md
+    tools:
+      - chord_generator
+      - melody_generator
+    review_criteria:
+      - creative_direction
+      - harmonic_fit
+    success_gates:
+      - new_arrangement_plan
+      - key_compatible
+
+  - id: produce
+    name: Produce
+    description: Generate new elements
+    director_skill: skills/pipelines/remix-engine/produce.md
+    tools:
+      - musicgen
+    review_criteria:
+      - element_quality
+      - blend_fit
+    success_gates:
+      - new_elements_generated
+
+  - id: mix
+    name: Mix
+    description: Mix stems with new elements
+    director_skill: skills/pipelines/remix-engine/mix.md
+    tools:
+      - mixer
+      - audio_analyzer
+    review_criteria:
+      - blend_quality
+      - frequency_balance
+    success_gates:
+      - mix_balanced
+      - no_clashing
+
+  - id: master
+    name: Master
+    description: Master the remix
+    director_skill: skills/pipelines/remix-engine/master.md
+    tools:
+      - mastering
+    review_criteria:
+      - loudness_compliance
+      - quality
+    success_gates:
+      - master_complete
+
+  - id: deliver
+    name: Deliver
+    description: Deliver remix with stems
+    director_skill: skills/pipelines/remix-engine/deliver.md
+    tools:
+      - format_converter
+    review_criteria:
+      - formats_complete
+    success_gates:
+      - delivery_complete
+
+budget:
+  default: 1.00
+  per_stage:
+    analyze: 0.00
+    separate: 0.00
+    reimagine: 0.00
+    produce: 0.20
+    mix: 0.00
+    master: 0.00
+    deliver: 0.00
+
+playbooks:
+  - electronic
+  - hip-hop
+  - pop
+  - ambient
+
+outputs:
+  - format: wav
+    sample_rate: 44100
+    bit_depth: 16
+  - format: stems

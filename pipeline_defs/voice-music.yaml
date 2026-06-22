@@ -1,0 +1,123 @@
+# Voice + Music Pipeline
+# Produces: Narration over scored music
+# Best for: Audiobooks, ads, explainer videos
+
+name: voice-music
+description: Create narration with background music
+version: "1.0"
+
+stages:
+  - id: research
+    name: Research
+    description: Research narration style and music mood
+    director_skill: skills/pipelines/voice-music/research.md
+    tools: []
+    review_criteria:
+      - style_analysis
+      - mood_target
+    success_gates:
+      - has_style_guide
+      - has_mood_target
+
+  - id: write_script
+    name: Write Script
+    description: Write narration script
+    director_skill: skills/pipelines/voice-music/write-script.md
+    tools: []
+    review_criteria:
+      - script_quality
+      - pacing
+    success_gates:
+      - has_script
+      - word_count_adequate
+
+  - id: compose_music
+    name: Compose Music
+    description: Create background music
+    director_skill: skills/pipelines/voice-music/compose-music.md
+    tools:
+      - chord_generator
+      - musicgen
+    review_criteria:
+      - mood_fit
+      - voice_compatibility
+    success_gates:
+      - music_generated
+      - duration_matches
+
+  - id: produce_voice
+    name: Produce Voice
+    description: Generate narration
+    director_skill: skills/pipelines/voice-music/produce-voice.md
+    tools:
+      - elevenlabs_tts
+      - google_tts
+    review_criteria:
+      - voice_quality
+      - pronunciation
+      - pacing
+    success_gates:
+      - voice_generated
+      - timing_accurate
+
+  - id: mix
+    name: Mix
+    description: Mix voice over music
+    director_skill: skills/pipelines/voice-music/mix.md
+    tools:
+      - mixer
+      - audio_analyzer
+    review_criteria:
+      - voice_clarity
+      - music_balance
+      - ducking
+    success_gates:
+      - voice_clear
+      - music_not_masking
+      - levels_balanced
+
+  - id: master
+    name: Master
+    description: Final master
+    director_skill: skills/pipelines/voice-music/master.md
+    tools:
+      - mastering
+    review_criteria:
+      - loudness_compliance
+      - clarity
+    success_gates:
+      - master_complete
+
+  - id: deliver
+    name: Deliver
+    description: Deliver final audio
+    director_skill: skills/pipelines/voice-music/deliver.md
+    tools:
+      - format_converter
+    review_criteria:
+      - formats_complete
+    success_gates:
+      - delivery_complete
+
+budget:
+  default: 1.00
+  per_stage:
+    research: 0.00
+    write_script: 0.00
+    compose_music: 0.20
+    produce_voice: 0.10
+    mix: 0.00
+    master: 0.00
+    deliver: 0.00
+
+playbooks:
+  - ambient
+  - cinematic-orchestral
+  - pop
+
+outputs:
+  - format: wav
+    sample_rate: 44100
+    bit_depth: 16
+  - format: mp3
+    bitrate: 320k

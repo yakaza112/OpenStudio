@@ -1,0 +1,73 @@
+# Stems Separator Pipeline
+# Produces: Isolated stems from mixed tracks
+# Best for: Producers, remixers
+
+name: stems-separator
+description: Separate mixed tracks into individual stems
+version: "1.0"
+
+stages:
+  - id: analyze
+    name: Analyze
+    description: Analyze source track quality and characteristics
+    director_skill: skills/pipelines/stems-separator/analyze.md
+    tools:
+      - audio_analyzer
+    review_criteria:
+      - source_quality
+      - frequency_analysis
+    success_gates:
+      - quality_acceptable
+      - analysis_complete
+
+  - id: separate
+    name: Separate
+    description: Extract stems using AI
+    director_skill: skills/pipelines/stems-separator/separate.md
+    tools:
+      - demucs
+    review_criteria:
+      - separation_quality
+      - bleed_assessment
+    success_gates:
+      - stems_extracted
+      - quality_acceptable
+
+  - id: enhance
+    name: Enhance
+    description: Clean up and enhance each stem
+    director_skill: skills/pipelines/stems-separator/enhance.md
+    tools:
+      - mixer
+    review_criteria:
+      - noise_reduction
+      - clarity
+    success_gates:
+      - stems_enhanced
+      - noise_reduced
+
+  - id: deliver
+    name: Deliver
+    description: Deliver stem package
+    director_skill: skills/pipelines/stems-separator/deliver.md
+    tools:
+      - format_converter
+    review_criteria:
+      - all_stems
+      - consistent_levels
+    success_gates:
+      - delivery_complete
+
+budget:
+  default: 0.00
+  per_stage:
+    analyze: 0.00
+    separate: 0.00
+    enhance: 0.00
+    deliver: 0.00
+
+outputs:
+  - format: wav
+    sample_rate: 44100
+    bit_depth: 16
+  - stems: [vocals, drums, bass, other]

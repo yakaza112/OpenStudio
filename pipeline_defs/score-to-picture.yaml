@@ -1,0 +1,105 @@
+# Score to Picture Pipeline
+# Produces: Music synced to video timeline
+# Best for: Video editors, filmmakers
+
+name: score-to-picture
+description: Create music synchronized to video content
+version: "1.0"
+
+stages:
+  - id: analyze_video
+    name: Analyze Video
+    description: Analyze video structure, pacing, key moments
+    director_skill: skills/pipelines/score-to-picture/analyze-video.md
+    tools: []
+    review_criteria:
+      - structure_mapped
+      - key_moments_identified
+    success_gates:
+      - has_timeline
+      - has_cue_points
+
+  - id: compose
+    name: Compose
+    description: Create music cues for each section
+    director_skill: skills/pipelines/score-to-picture/compose.md
+    tools:
+      - chord_generator
+      - melody_generator
+    review_criteria:
+      - emotional_match
+      - timing_fit
+    success_gates:
+      - has_cues
+      - timing_aligned
+
+  - id: produce
+    name: Produce
+    description: Generate full score
+    director_skill: skills/pipelines/score-to-picture/produce.md
+    tools:
+      - musicgen
+    review_criteria:
+      - audio_quality
+      - cue_accuracy
+    success_gates:
+      - score_generated
+      - quality_acceptable
+
+  - id: sync
+    name: Sync
+    description: Align music to video timeline
+    director_skill: skills/pipelines/score-to-picture/sync.md
+    tools:
+      - mixer
+    review_criteria:
+      - sync_accuracy
+      - transition_smooth
+    success_gates:
+      - synced_correctly
+      - transitions_smooth
+
+  - id: master
+    name: Master
+    description: Master for video delivery
+    director_skill: skills/pipelines/score-to-picture/master.md
+    tools:
+      - mastering
+    review_criteria:
+      - loudness_compliance
+      - video_compatible
+    success_gates:
+      - master_complete
+
+  - id: deliver
+    name: Deliver
+    description: Deliver score with stems
+    director_skill: skills/pipelines/score-to-picture/deliver.md
+    tools:
+      - format_converter
+    review_criteria:
+      - formats_complete
+    success_gates:
+      - delivery_complete
+
+budget:
+  default: 2.00
+  per_stage:
+    analyze_video: 0.00
+    compose: 0.30
+    produce: 0.50
+    sync: 0.00
+    master: 0.00
+    deliver: 0.00
+
+playbooks:
+  - cinematic-orchestral
+  - ambient
+  - electronic
+  - horror
+
+outputs:
+  - format: wav
+    sample_rate: 48000
+    bit_depth: 24
+  - format: stems

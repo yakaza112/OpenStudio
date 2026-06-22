@@ -1,0 +1,85 @@
+# Master Polish Pipeline
+# Produces: Professionally mastered audio
+# Best for: Anyone with unmastered tracks
+
+name: master-polish
+description: Professional mastering for any audio
+version: "1.0"
+
+stages:
+  - id: analyze
+    name: Analyze
+    description: Analyze track for mastering needs
+    director_skill: skills/pipelines/master-polish/analyze.md
+    tools:
+      - audio_analyzer
+    review_criteria:
+      - loudness_analysis
+      - frequency_analysis
+      - dynamic_range
+    success_gates:
+      - analysis_complete
+      - needs_identified
+
+  - id: master
+    name: Master
+    description: Apply mastering chain
+    director_skill: skills/pipelines/master-polish/master.md
+    tools:
+      - mastering
+    review_criteria:
+      - eq_balance
+      - compression
+      - limiting
+    success_gates:
+      - mastering_applied
+      - quality_improved
+
+  - id: verify
+    name: Verify
+    description: Verify master quality
+    director_skill: skills/pipelines/master-polish/verify.md
+    tools:
+      - audio_analyzer
+    review_criteria:
+      - loudness_compliance
+      - dynamic_range
+      - frequency_response
+    success_gates:
+      - lufs_target_met
+      - no_distortion
+      - quality_acceptable
+
+  - id: deliver
+    name: Deliver
+    description: Deliver mastered file
+    director_skill: skills/pipelines/master-polish/deliver.md
+    tools:
+      - format_converter
+    review_criteria:
+      - format_correct
+      - metadata_complete
+    success_gates:
+      - delivery_complete
+
+budget:
+  default: 0.00
+  per_stage:
+    analyze: 0.00
+    master: 0.00
+    verify: 0.00
+    deliver: 0.00
+
+platforms:
+  - streaming
+  - broadcast
+  - podcast
+  - vinyl
+
+outputs:
+  - format: wav
+    sample_rate: 44100
+    bit_depth: 16
+  - format: mp3
+    bitrate: 320k
+  - format: flac

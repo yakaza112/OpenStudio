@@ -1,0 +1,112 @@
+# Ambient Builder Pipeline
+# Produces: Background atmospheres
+# Best for: Meditation apps, games, focus music
+
+name: ambient-builder
+description: Create ambient soundscapes and atmospheres
+version: "1.0"
+
+stages:
+  - id: research
+    name: Research
+    description: Research ambient characteristics, sound design techniques
+    director_skill: skills/pipelines/ambient-builder/research.md
+    tools:
+      - audio_analyzer
+    review_criteria:
+      - genre_understanding
+      - reference_analysis
+    success_gates:
+      - has_sound_palette
+      - has_mood_target
+
+  - id: design
+    name: Design
+    description: Design the soundscape layers
+    director_skill: skills/pipelines/ambient-builder/design.md
+    tools:
+      - chord_generator
+    review_criteria:
+      - layer_design
+      - frequency_coverage
+    success_gates:
+      - has_layer_plan
+      - frequency_balance_plan
+
+  - id: generate
+    name: Generate
+    description: Generate ambient layers
+    director_skill: skills/pipelines/ambient-builder/generate.md
+    tools:
+      - musicgen
+    review_criteria:
+      - layer_quality
+      - texture_interest
+    success_gates:
+      - layers_generated
+      - quality_acceptable
+
+  - id: process
+    name: Process
+    description: Process and effects
+    director_skill: skills/pipelines/ambient-builder/process.md
+    tools:
+      - mixer
+    review_criteria:
+      - effects_quality
+      - spatial_depth
+    success_gates:
+      - effects_applied
+      - spatial_depth_adequate
+
+  - id: mix
+    name: Mix
+    description: Mix ambient layers
+    director_skill: skills/pipelines/ambient-builder/mix.md
+    tools:
+      - mixer
+      - audio_analyzer
+    review_criteria:
+      - layer_balance
+      - immersive_quality
+    success_gates:
+      - no_frequency_clash
+      - immersive
+
+  - id: deliver
+    name: Deliver
+    description: Deliver final soundscape
+    director_skill: skills/pipelines/ambient-builder/deliver.md
+    tools:
+      - format_converter
+      - metadata_writer
+    review_criteria:
+      - format_correct
+      - loop_compatible
+    success_gates:
+      - delivery_complete
+
+budget:
+  default: 0.50
+  per_stage:
+    research: 0.00
+    design: 0.00
+    generate: 0.10
+    process: 0.00
+    mix: 0.00
+    deliver: 0.00
+
+playbooks:
+  - ambient
+  - meditation
+  - nature
+  - space
+  - underwater
+  - forest
+
+outputs:
+  - format: wav
+    sample_rate: 48000
+    bit_depth: 24
+  - format: mp3
+    bitrate: 320k

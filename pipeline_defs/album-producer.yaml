@@ -1,0 +1,125 @@
+# Album Producer Pipeline
+# Produces: Full EP/album with consistent style
+# Best for: Artists releasing multi-track projects
+
+name: album-producer
+description: Produce a cohesive EP or album
+version: "1.0"
+
+stages:
+  - id: concept
+    name: Concept
+    description: Define album concept, theme, and track list
+    director_skill: skills/pipelines/album-producer/concept.md
+    tools: []
+    review_criteria:
+      - concept_coherent
+      - track_list_complete
+    success_gates:
+      - has_concept
+      - has_track_list
+      - has_style_guide
+
+  - id: research
+    name: Research
+    description: Research genre, references, and trends
+    director_skill: skills/pipelines/album-producer/research.md
+    tools: []
+    review_criteria:
+      - genre_analysis
+      - reference_tracks
+    success_gates:
+      - has_references
+      - has_style_targets
+
+  - id: compose_all
+    name: Compose All Tracks
+    description: Compose each track
+    director_skill: skills/pipelines/album-producer/compose-all.md
+    tools:
+      - chord_generator
+      - melody_generator
+    review_criteria:
+      - thematic_coherence
+      - variety_within_style
+    success_gates:
+      - all_tracks_composed
+      - key_progression_plan
+
+  - id: produce_all
+    name: Produce All Tracks
+    description: Produce each track
+    director_skill: skills/pipelines/album-producer/produce-all.md
+    tools:
+      - musicgen
+    review_criteria:
+      - production_quality
+      - style_consistency
+    success_gates:
+      - all_tracks_produced
+      - quality_consistent
+
+  - id: mix_all
+    name: Mix All Tracks
+    description: Mix all tracks
+    director_skill: skills/pipelines/album-producer/mix-all.md
+    tools:
+      - mixer
+    review_criteria:
+      - mix_consistency
+      - album_flow
+    success_gates:
+      - all_mixes_complete
+      - levels_balanced
+
+  - id: master_all
+    name: Master All Tracks
+    description: Master all tracks for album
+    director_skill: skills/pipelines/album-producer/master-all.md
+    tools:
+      - mastering
+    review_criteria:
+      - loudness_consistency
+      - album_cohesion
+    success_gates:
+      - all_masters_complete
+      - loudness_match
+
+  - id: deliver
+    name: Deliver
+    description: Deliver album package
+    director_skill: skills/pipelines/album-producer/deliver.md
+    tools:
+      - format_converter
+      - metadata_writer
+    review_criteria:
+      - all_formats
+      - metadata_complete
+    success_gates:
+      - album_complete
+
+budget:
+  default: 8.00
+  per_stage:
+    concept: 0.00
+    research: 0.00
+    compose_all: 1.00
+    produce_all: 2.00
+    mix_all: 0.00
+    master_all: 0.00
+    deliver: 0.00
+
+playbooks:
+  - lofi-hiphop
+  - pop
+  - rock
+  - electronic
+  - ambient
+
+outputs:
+  - format: wav
+    sample_rate: 44100
+    bit_depth: 16
+  - format: mp3
+    bitrate: 320k
+  - format: flac

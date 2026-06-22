@@ -1,0 +1,20 @@
+{
+  "name": "openstudio",
+  "version": "0.1.0",
+  "description": "World's First Agentic Music Production System",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"No tests yet\"",
+    "lint": "echo \"No linting yet\""
+  },
+  "keywords": [
+    "music",
+    "ai",
+    "agent",
+    "production",
+    "open-source"
+  ],
+  "author": "OpenStudio Contributors",
+  "license": "MIT",
+  "devDependencies": {}
+}

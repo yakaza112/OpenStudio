@@ -1,0 +1,131 @@
+# Beat Factory Pipeline
+# Produces: Custom beats from description
+# Best for: Producers, content creators
+
+name: beat-factory
+description: Generate custom beats from natural language description
+version: "1.0"
+
+# Pipeline stages
+stages:
+  - id: research
+    name: Research
+    description: Research genre conventions, trends, and characteristics
+    director_skill: skills/pipelines/beat-factory/research.md
+    tools:
+      - librosa_analyzer
+      - musicgen
+    review_criteria:
+      - genre_accuracy
+      - trend_alignment
+    success_gates:
+      - has_genre_analysis
+      - has_tempo_range
+      - has_key_recommendation
+
+  - id: compose
+    name: Compose
+    description: Create chord progression and melody
+    director_skill: skills/pipelines/beat-factory/compose.md
+    tools:
+      - chord_generator
+      - melody_generator
+      - musicgen
+    review_criteria:
+      - harmonic_correctness
+      - melodic_interest
+    success_gates:
+      - has_chord_progression
+      - has_melody
+      - key_consistent
+
+  - id: arrange
+    name: Arrange
+    description: Structure the beat with drums, bass, and layers
+    director_skill: skills/pipelines/beat-factory/arrange.md
+    tools:
+      - musicgen
+      - midi_writer
+    review_criteria:
+      - arrangement_structure
+      - frequency_balance
+    success_gates:
+      - has_drum_pattern
+      - has_bass_line
+      - duration_target_met
+
+  - id: mix
+    name: Mix
+    description: Mix all elements with proper levels and effects
+    director_skill: skills/pipelines/beat-factory/mix.md
+    tools:
+      - mixer
+      - audio_analyzer
+    review_criteria:
+      - level_balance
+      - stereo_width
+      - frequency_balance
+    success_gates:
+      - no_clipping
+      - loudness_target_met
+      - stereo_imaged
+
+  - id: master
+    name: Master
+    description: Final mastering for target platform
+    director_skill: skills/pipelines/beat-factory/master.md
+    tools:
+      - mastering
+      - audio_analyzer
+    review_criteria:
+      - loudness_compliance
+      - dynamic_range
+      - frequency_response
+    success_gates:
+      - lufs_target_met
+      - no_distortion
+      - format_correct
+
+  - id: deliver
+    name: Deliver
+    description: Package and deliver final output
+    director_skill: skills/pipelines/beat-factory/deliver.md
+    tools:
+      - format_converter
+      - metadata_writer
+      - quality_reporter
+    review_criteria:
+      - format_correct
+      - metadata_complete
+    success_gates:
+      - all_formats_generated
+      - quality_report_passed
+
+# Budget
+budget:
+  default: 1.00
+  per_stage:
+    research: 0.00
+    compose: 0.10
+    arrange: 0.10
+    mix: 0.00
+    master: 0.00
+    deliver: 0.00
+
+# Style playbooks
+playbooks:
+  - lofi-hiphop
+  - trap
+  - house
+  - ambient
+  - rock
+  - pop
+
+# Output formats
+outputs:
+  - format: wav
+    sample_rate: 44100
+    bit_depth: 16
+  - format: mp3
+    bitrate: 320k
+  - format: flac

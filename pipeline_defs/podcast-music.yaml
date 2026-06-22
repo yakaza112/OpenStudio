@@ -1,0 +1,93 @@
+# Podcast Music Pipeline
+# Produces: Intros, outros, beds for podcasts
+# Best for: Podcasters
+
+name: podcast-music
+description: Create podcast intro/outro music and background beds
+version: "1.0"
+
+stages:
+  - id: research
+    name: Research
+    description: Research podcast genre, target audience, brand feel
+    director_skill: skills/pipelines/podcast-music/research.md
+    tools: []
+    review_criteria:
+      - brand_analysis
+      - genre_fit
+    success_gates:
+      - has_brand_profile
+      - has_target_mood
+
+  - id: compose
+    name: Compose
+    description: Create catchy hooks and beds
+    director_skill: skills/pipelines/podcast-music/compose.md
+    tools:
+      - chord_generator
+      - melody_generator
+    review_criteria:
+      - catchiness
+      - memorability
+    success_gates:
+      - has_hook
+      - has_bed_loop
+
+  - id: produce
+    name: Produce
+    description: Generate audio for all variants
+    director_skill: skills/pipelines/podcast-music/produce.md
+    tools:
+      - musicgen
+    review_criteria:
+      - audio_quality
+      - duration_targets
+    success_gates:
+      - intro_generated
+      - outro_generated
+      - bed_generated
+
+  - id: master
+    name: Master
+    description: Master for podcast platforms
+    director_skill: skills/pipelines/podcast-music/master.md
+    tools:
+      - mastering
+    review_criteria:
+      - loudness_compliance
+      - voice_compatibility
+    success_gates:
+      - lufs_16_met
+      - voice_compatible
+
+  - id: deliver
+    name: Deliver
+    description: Deliver podcast music package
+    director_skill: skills/pipelines/podcast-music/deliver.md
+    tools:
+      - format_converter
+    review_criteria:
+      - all_variants
+      - all_formats
+    success_gates:
+      - package_complete
+
+budget:
+  default: 0.50
+  per_stage:
+    research: 0.00
+    compose: 0.10
+    produce: 0.10
+    master: 0.00
+    deliver: 0.00
+
+playbooks:
+  - pop
+  - electronic
+  - acoustic
+  - ambient
+
+outputs:
+  - format: mp3
+    bitrate: 320k
+  - durations: [5, 15, 30, 60]

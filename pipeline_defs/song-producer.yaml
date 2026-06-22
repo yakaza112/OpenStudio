@@ -1,0 +1,155 @@
+# Song Producer Pipeline
+# Produces: Full song with vocals/lyrics
+# Best for: Musicians, indie artists
+
+name: song-producer
+description: Produce a complete song with vocals and lyrics
+version: "1.0"
+
+stages:
+  - id: research
+    name: Research
+    description: Research song structure, genre conventions, lyrical themes
+    director_skill: skills/pipelines/song-producer/research.md
+    tools:
+      - audio_analyzer
+      - musicgen
+    review_criteria:
+      - genre_analysis
+      - structure_planning
+    success_gates:
+      - has_song_structure
+      - has_lyrical_themes
+
+  - id: write_lyrics
+    name: Write Lyrics
+    description: Write or generate song lyrics
+    director_skill: skills/pipelines/song-producer/write-lyrics.md
+    tools:
+      - llm_writer
+    review_criteria:
+      - lyrical_quality
+      - rhyme_scheme
+      - theme_consistency
+    success_gates:
+      - has_complete_lyrics
+      - has_hook
+      - verse_chorus_structure
+
+  - id: compose
+    name: Compose
+    description: Create musical composition
+    director_skill: skills/pipelines/song-producer/compose.md
+    tools:
+      - chord_generator
+      - melody_generator
+      - musicgen
+    review_criteria:
+      - harmonic_progression
+      - melody_memorability
+    success_gates:
+      - has_chord_progression
+      - has_melody
+      - vocal_melody_defined
+
+  - id: arrange
+    name: Arrange
+    description: Full arrangement with instruments and structure
+    director_skill: skills/pipelines/song-producer/arrange.md
+    tools:
+      - musicgen
+      - midi_writer
+    review_criteria:
+      - arrangement_dynamics
+      - section_transitions
+    success_gates:
+      - has_full_arrangement
+      - sections_defined
+      - duration_adequate
+
+  - id: produce_vocals
+    name: Produce Vocals
+    description: Generate or record vocals
+    director_skill: skills/pipelines/song-producer/produce-vocals.md
+    tools:
+      - elevenlabs_tts
+      - suno
+      - udio
+    review_criteria:
+      - vocal_quality
+      - pitch_accuracy
+      - expression
+    success_gates:
+      - has_vocal_track
+      - pitch_aligned
+
+  - id: mix
+    name: Mix
+    description: Mix all elements
+    director_skill: skills/pipelines/song-producer/mix.md
+    tools:
+      - mixer
+      - audio_analyzer
+    review_criteria:
+      - vocal_balance
+      - frequency_separation
+      - stereo_field
+    success_gates:
+      - vocals_clear
+      - instruments_balanced
+      - no_masking
+
+  - id: master
+    name: Master
+    description: Final mastering
+    director_skill: skills/pipelines/song-producer/master.md
+    tools:
+      - mastering
+      - audio_analyzer
+    review_criteria:
+      - loudness_compliance
+      - translation
+    success_gates:
+      - lufs_target_met
+      - radio_ready
+
+  - id: deliver
+    name: Deliver
+    description: Package and deliver
+    director_skill: skills/pipelines/song-producer/deliver.md
+    tools:
+      - format_converter
+      - metadata_writer
+    review_criteria:
+      - all_formats
+      - metadata_complete
+    success_gates:
+      - delivery_complete
+
+budget:
+  default: 5.00
+  per_stage:
+    research: 0.00
+    write_lyrics: 0.05
+    compose: 0.50
+    arrange: 0.50
+    produce_vocals: 1.00
+    mix: 0.00
+    master: 0.00
+    deliver: 0.00
+
+playbooks:
+  - pop
+  - rock
+  - hip-hop
+  - electronic
+  - acoustic
+  - jazz
+
+outputs:
+  - format: wav
+    sample_rate: 44100
+    bit_depth: 16
+  - format: mp3
+    bitrate: 320k
+  - format: stems
