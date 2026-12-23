@@ -1,0 +1,58 @@
+name: OpenStudio audio demo
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/audio-demo.yml'
+permissions:
+  contents: read
+jobs:
+  render-demo:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Install audio runtime
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg fluidsynth fluid-soundfont-gm libportaudio2 libsndfile1
+          python -m pip install -r requirements.txt
+      - name: Install pinned composition specialist
+        run: |
+          python -m openstudio.specialists fetch composition
+          SRC=$(python -c 'from openstudio.specialists import source; print(source("composition"))')
+          python -m venv "$SRC/.venv"
+          "$SRC/.venv/bin/pip" install "$SRC"
+      - name: Compose original instrumental and render
+        run: |
+          SRC=$(python -c 'from openstudio.specialists import source; print(source("composition"))')
+          mkdir -p "$GITHUB_WORKSPACE/output/audio-demo"
+          cd "$SRC"
+          .venv/bin/yao compose specs/templates/lofi-cafe.yaml --seed 2026 --output-dir "$GITHUB_WORKSPACE/output/audio-demo" --render-audio --soundfont /usr/share/sounds/sf2/FluidR3_GM.sf2
+          test -s "$GITHUB_WORKSPACE/output/audio-demo/audio.wav"
+      - name: Master using OpenStudio and verify audio
+        run: |
+          python - <<'PY'
+          from tools.processors.mixer import MasteringTool
+          r = MasteringTool().execute("output/audio-demo/audio.wav", "output/audio-demo/instrumental.wav")
+          if not r.success:
+              raise RuntimeError(r.error)
+          PY
+          ffmpeg -v error -i output/audio-demo/instrumental.wav -c:a libmp3lame -b:a 320k output/audio-demo/instrumental.mp3
+          ffprobe -v error -show_entries format=duration -of json output/audio-demo/instrumental.mp3
+          test -s output/audio-demo/instrumental.mp3
+      - uses: actions/upload-artifact@v4
+        with:
+          name: openstudio-instrumental-demo
+          path: |
+            output/audio-demo/instrumental.mp3
+            output/audio-demo/instrumental.wav
+            output/audio-demo/full.mid
+            output/audio-demo/analysis.json
+            output/audio-demo/evaluation.json
+            output/audio-demo/provenance.json
+          if-no-files-found: error
+          retention-days: 7
