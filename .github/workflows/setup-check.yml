@@ -8,6 +8,7 @@ on:
       - 'openstudio/**'
       - 'requirements.txt'
       - 'tests/test_song_pair.py'
+      - 'tests/test_producer.py'
 permissions:
   contents: read
 jobs:
@@ -23,4 +24,4 @@ jobs:
       - run: make setup && make check
       - run: python -m openstudio.cli info
       - run: make demo
-      - run: python -m pytest tests/test_song_pair.py -q
+      - run: python -m pytest tests/test_song_pair.py tests/test_producer.py -q
