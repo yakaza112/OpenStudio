@@ -1,0 +1,54 @@
+{
+  "songwriting": {
+    "repo": "NuNaught/suno-songwriting-skill",
+    "sha": "60bee7890895b05ae8693e1d32c7f9759b27389d",
+    "license": "Apache-2.0",
+    "status": "eligible",
+    "role": "lyrics and style guidance"
+  },
+  "composition": {
+    "repo": "shibuiwilliam/YouAndOrchestra",
+    "sha": "2bdbc84b9ddc20ffe8324e8cf04c9d4fd6864ce8",
+    "license": "MIT",
+    "status": "eligible",
+    "role": "MIDI composition"
+  },
+  "arrangement": {
+    "repo": "ianlintner/audio_engineer",
+    "sha": "c608b96d6d4a4927d99d5fca2504e991b62ba4f2",
+    "license": null,
+    "status": "blocked_license",
+    "role": "instrumental MIDI agents"
+  },
+  "singing": {
+    "repo": "Soul-AILab/SoulX-Singer",
+    "sha": "81aeb3ae772c70093c3de74dc23c92d983801ae4",
+    "license": "Apache-2.0",
+    "status": "blocked_runtime",
+    "role": "singing synthesis and conversion",
+    "requirements": "Python 3.10 separate environment, model weights and compatible GPU; model terms and Turkish test"
+  },
+  "mixing": {
+    "repo": "SonyResearch/Agentic_Music_Post-Production",
+    "sha": "cfdb8293e44ef046153ee16da78d522b7332c81b",
+    "license": null,
+    "status": "blocked_license",
+    "role": "trained mix critic and detector",
+    "requirements": "GPU services, model terms and reference mix"
+  },
+  "mastering": {
+    "repo": "cseti007/music-studio-agent",
+    "sha": "f67426c7aea10f230be52faa26cc91a5f2966780",
+    "license": "MIT",
+    "status": "eligible",
+    "role": "stem processing and mastering"
+  },
+  "quality": {
+    "repo": "newmattock/ComposerBench",
+    "sha": "bca8d1afac5c12886593723976a437abc528db21",
+    "license": null,
+    "status": "blocked_license",
+    "role": "DAW rendering and quality checks",
+    "requirements": "MAGDA engine for real audio"
+  }
+}
