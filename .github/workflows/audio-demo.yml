@@ -25,7 +25,7 @@ jobs:
           python -m openstudio.specialists fetch composition
           SRC=$(python -c 'from openstudio.specialists import source; print(source("composition"))')
           python -m venv "$SRC/.venv"
-          "$SRC/.venv/bin/pip" install "$SRC"
+          "$SRC/.venv/bin/pip" install -e "$SRC"
       - name: Compose original instrumental and render
         run: |
           SRC=$(python -c 'from openstudio.specialists import source; print(source("composition"))')
