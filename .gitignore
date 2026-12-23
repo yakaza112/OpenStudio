@@ -57,3 +57,10 @@ checkpoints/
 # Temporary
 tmp/
 temp/
+
+# Local studio data and credentials
+output/studio/
+.env
+.env.*
+!.env.example
+.venv*/
